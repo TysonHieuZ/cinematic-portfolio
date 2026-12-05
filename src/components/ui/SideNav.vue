@@ -29,8 +29,9 @@ function isActive(path) {
 <template>
   <nav class="side-nav" aria-label="Site navigation">
     <!-- Logo dot -->
-    <div class="side-nav__logo" aria-hidden="true">
+    <div class="side-nav__logo" aria-label="HieuZ unit">
       <span class="side-nav__logo-dot" />
+      <span class="side-nav__logo-type">HZ<span>/01</span></span>
     </div>
 
     <!-- Links -->
@@ -118,139 +119,120 @@ function isActive(path) {
 <style scoped>
 .side-nav {
   position: fixed;
-  left: 0; top: 0; bottom: 0;
-  width: 56px;
+  left: 18px; right: 18px; top: 14px;
+  height: 54px;
   z-index: 200;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 180px 1fr 180px;
   align-items: center;
-  padding: var(--space-5) 0;
-  background: rgba(var(--nav-bg-rgb), 0.85);
-  backdrop-filter: blur(16px);
-  border-right: 1px solid rgba(var(--border-rgb), 0.12);
-  gap: var(--space-4);
+  padding: 0 10px 0 14px;
+  background: rgba(var(--nav-bg-rgb), 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(var(--border-rgb), 0.16);
+  border-radius: 3px;
 }
 
-/* Logo dot */
+.side-nav::after {
+  content:'';
+  position:absolute;
+  left:14px;
+  bottom:-1px;
+  width:62px;
+  height:1px;
+  background:var(--color-accent);
+  box-shadow:0 0 12px var(--color-accent);
+}
+
 .side-nav__logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px; height: 32px;
-  margin-bottom: var(--space-2);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  height:100%;
+  color:var(--color-text-primary);
 }
 .side-nav__logo-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  box-shadow: 0 0 12px rgba(85,217,255,0.55);
+  width:7px; height:7px;
+  border-radius:50%;
+  background:var(--color-accent);
+  box-shadow:0 0 12px var(--color-accent);
 }
+.side-nav__logo-type {
+  font-family:var(--font-display);
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+.side-nav__logo-type span { color:var(--color-accent); margin-left:4px; }
 
-/* Links */
 .side-nav__links {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  flex: 1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  height:100%;
 }
-
 .side-nav__item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px; height: 40px;
-  border-radius: var(--radius-sm);
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--color-text-muted);
-  transition: color var(--transition-base), background var(--transition-base);
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  height:38px;
+  padding:0 12px;
+  border:1px solid transparent;
+  border-radius:2px;
+  background:none;
+  cursor:pointer;
+  color:var(--color-text-muted);
+  transition:all var(--transition-base);
 }
-.side-nav__item:hover {
-  color: var(--color-text-primary);
-  background: rgba(var(--border-rgb), 0.08);
-}
+.side-nav__item:hover,
 .side-nav__item--active {
-  color: var(--color-accent);
+  color:var(--color-text-primary);
+  border-color:rgba(85,217,255,.12);
+  background:rgba(85,217,255,.055);
 }
-
-.side-nav__icon svg {
-  width: 18px; height: 18px;
+.side-nav__item--active::after {
+  content:'';
+  position:absolute;
+  left:12px; right:12px; bottom:-9px;
+  height:1px;
+  background:var(--color-accent);
 }
-
-/* Active bar */
-.side-nav__active-bar {
-  position: absolute;
-  left: -8px; top: 50%;
-  transform: translateY(-50%);
-  width: 3px; height: 20px;
-  background: var(--color-accent);
-  border-radius: 0 2px 2px 0;
-  box-shadow: 2px 0 8px rgba(85,217,255,0.5);
-}
-
-/* Tooltip */
+.side-nav__icon svg { width:14px; height:14px; }
 .side-nav__tooltip {
-  position: absolute;
-  left: calc(100% + 12px);
-  top: 50%;
-  transform: translateY(-50%);
-  background: var(--color-surface-raised);
-  color: var(--color-text-primary);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-  padding: 0.3em 0.7em;
-  border-radius: var(--radius-xs);
-  border: 1px solid rgba(var(--border-rgb), 0.15);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--transition-fast);
-  z-index: 300;
-}
-.side-nav__item:hover .side-nav__tooltip,
-.side-nav__ctrl-btn:hover .side-nav__tooltip {
-  opacity: 1;
+  font-family:var(--font-mono);
+  font-size:.58rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
 }
 
-/* Bottom controls */
 .side-nav__controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
 }
-
 .side-nav__ctrl-btn {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px; height: 36px;
-  border-radius: var(--radius-sm);
-  background: none;
-  border: 1px solid rgba(var(--border-rgb), 0.15);
-  cursor: pointer;
-  color: var(--color-text-muted);
-  transition: all var(--transition-base);
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:36px; height:36px;
+  border:1px solid rgba(var(--border-rgb),.15);
+  border-radius:2px;
+  background:rgba(255,255,255,.02);
+  cursor:pointer;
+  color:var(--color-text-muted);
+  transition:all var(--transition-base);
 }
-.side-nav__ctrl-btn:hover {
-  color: var(--color-accent);
-  border-color: rgba(85,217,255,0.3);
-}
-.side-nav__ctrl-btn svg { width: 15px; height: 15px; }
+.side-nav__ctrl-btn:hover { color:var(--color-accent); border-color:rgba(85,217,255,.38); }
+.side-nav__ctrl-btn svg { width:15px; height:15px; }
+.side-nav__locale-label { font-family:var(--font-mono); font-size:.58rem; letter-spacing:.08em; }
 
-.side-nav__ctrl-btn--locale { font-family: var(--font-mono); }
-.side-nav__locale-label {
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  font-weight: 500;
-}
+.side-nav__active-bar { display:none; }
 
-/* Hide on mobile — use top nav instead */
 @media (max-width: 768px) {
-  .side-nav { display: none; }
+  .side-nav { display:none; }
 }
 </style>

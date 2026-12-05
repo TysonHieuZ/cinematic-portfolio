@@ -88,7 +88,7 @@ onMounted(() => {
       <div class="hero-section__mesh" aria-hidden="true" />
 
       <div class="hero-section__hud" aria-label="System status">
-        <div class="hero-section__hud-item"><span>NODE</span><strong>HHT–IT</strong></div>
+        <div class="hero-section__hud-item"><span>UNIT</span><strong>HZ–001</strong></div>
         <div class="hero-section__hud-divider" />
         <div class="hero-section__hud-item"><span>STATUS</span><strong><i />ACTIVE</strong></div>
       </div>
@@ -145,7 +145,10 @@ onMounted(() => {
             @mousemove="handleAvatarMove"
             @mouseleave="handleAvatarLeave"
           >
-            <span class="hero-section__avatar-orbit" aria-hidden="true" />
+            <span class="hero-section__avatar-orbit hero-section__avatar-orbit--outer" aria-hidden="true" />
+            <span class="hero-section__avatar-orbit hero-section__avatar-orbit--inner" aria-hidden="true" />
+            <span class="hero-section__robot-eye hero-section__robot-eye--left" aria-hidden="true" />
+            <span class="hero-section__robot-eye hero-section__robot-eye--right" aria-hidden="true" />
             <span class="hero-section__corner hero-section__corner--tl" aria-hidden="true" />
             <span class="hero-section__corner hero-section__corner--br" aria-hidden="true" />
             <img src="/avatar.jpg" alt="Nguyễn Hữu Hiếu" class="hero-section__avatar-img" loading="eager" />
@@ -291,11 +294,11 @@ onMounted(() => {
   z-index: 2;
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
   align-items: center;
-  gap: var(--space-12);
-  padding: var(--space-24) var(--space-16) var(--space-12);
-  padding-inline-start: clamp(var(--space-12), 8vw, var(--space-24));
+  gap: clamp(var(--space-8), 4vw, var(--space-16));
+  padding: 112px clamp(var(--space-8), 5vw, var(--space-16)) var(--space-12);
+  padding-inline-start: clamp(var(--space-8), 5vw, var(--space-16));
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
@@ -312,9 +315,9 @@ onMounted(() => {
   font-family: var(--font-body);
   font-size: clamp(0.95rem, 1.4vw, 1.1rem);
   line-height: 1.7;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   max-width: 42ch;
-  opacity: 0;
+  opacity: 1;
 }
 .hero-section__inline-link {
   color: var(--color-accent);
@@ -327,7 +330,7 @@ onMounted(() => {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
-  opacity: 0;
+  opacity: 1;
 }
 
 .hero-section__stats {
@@ -359,7 +362,7 @@ onMounted(() => {
 
 /* Avatar */
 .hero-section__avatar-wrap {
-  opacity: 0;
+  opacity: 1;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -368,8 +371,9 @@ onMounted(() => {
 .hero-section__avatar-frame {
   position: relative;
   width: 100%;
-  max-width: 420px;
-  aspect-ratio: 3 / 4;
+  max-width: 470px;
+  aspect-ratio: 4 / 5;
+  border-radius: 180px 180px 6px 6px;
   border: 1px solid rgba(85, 217, 255, 0.15);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -400,10 +404,10 @@ onMounted(() => {
 .hero-section__avatar-orbit {
   position:absolute;
   z-index:4;
-  right:-42px;
-  top:18%;
-  width:84px;
-  height:84px;
+  right:-58px;
+  top:14%;
+  width:116px;
+  height:116px;
   border:1px solid rgba(85,217,255,.28);
   border-radius:50%;
   box-shadow: inset 0 0 20px rgba(85,217,255,.05);
@@ -439,6 +443,33 @@ onMounted(() => {
 .hero-section__portrait-hud span { grid-column:1 / -1; color:var(--color-text-muted); font-size:.48rem; letter-spacing:.16em; }
 .hero-section__portrait-hud strong { color:var(--color-text-primary); font-size:.62rem; letter-spacing:.12em; }
 .hero-section__portrait-hud i { color:#55ef86; font-size:.58rem; font-style:normal; text-align:right; }
+
+.hero-section__avatar-orbit--outer { animation:orbitSpin 14s linear infinite; }
+.hero-section__avatar-orbit--inner {
+width:72px;
+height:72px;
+left:-38px;
+right:auto;
+top:72%;
+border-style:dashed;
+animation:orbitSpin 9s linear infinite reverse;
+}
+.hero-section__robot-eye {
+position:absolute;
+z-index:6;
+top:27%;
+width:18px;
+height:3px;
+border-radius:999px;
+background:#8ef3ff;
+box-shadow:0 0 12px #55d9ff, 0 0 24px rgba(85,217,255,.7);
+opacity:.72;
+animation:eyePulse 3.2s ease-in-out infinite;
+}
+.hero-section__robot-eye--left { left:41%; }
+.hero-section__robot-eye--right { left:54%; }
+@keyframes orbitSpin { to { transform:rotate(360deg); } }
+@keyframes eyePulse { 0%,88%,100% {transform:scaleX(1);opacity:.72} 91% {transform:scaleX(.15);opacity:1} 94% {transform:scaleX(1);opacity:.72} }
 
 .hero-section__avatar-img {
   width: 100%; height: 100%;

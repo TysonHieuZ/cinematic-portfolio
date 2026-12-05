@@ -194,6 +194,10 @@ onMounted(() => {
   .app-content { padding-left: 0; padding-top: 52px; }
 }
 
+@media (min-width: 769px) {
+  .app-content { padding-left: 0; }
+}
+
 /* ── Mobile top bar ── */
 .app-mobile-bar {
   display: none;
