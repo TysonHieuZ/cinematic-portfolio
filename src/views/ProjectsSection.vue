@@ -181,18 +181,24 @@ onMounted(() => {
 <style scoped>
 .projects-page {
   min-height: 100vh;
-  background: var(--color-bg-base);
+  background:
+    radial-gradient(circle at 82% 8%, rgba(85,217,255,.055), transparent 24rem),
+    linear-gradient(rgba(85,217,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(85,217,255,.018) 1px, transparent 1px),
+    var(--color-bg-base);
+  background-size:auto,64px 64px,64px 64px,auto;
   display: flex;
   flex-direction: column;
 }
 
 .projects-nav {
   position: sticky;
-  top: 0; z-index: 10;
+  top: 68px; z-index: 10;
   display: flex;
   align-items: center;
+  min-height:64px;
   gap: var(--space-6);
-  padding: var(--space-5) var(--space-8);
+  padding: 0 var(--space-8);
   background: rgba(10, 9, 5, 0.9);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(107, 94, 72, 0.1);
@@ -277,6 +283,7 @@ onMounted(() => {
 }
 
 @media (max-width: 640px) {
+  .projects-nav { top:52px; min-height:56px; padding:0 var(--space-4); }
   .projects-main { padding: var(--space-8) var(--space-4) var(--space-12); }
 }
 </style>

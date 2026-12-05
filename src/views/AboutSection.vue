@@ -215,9 +215,11 @@ onMounted(() => {
 /* Nav */
 .about-nav {
   position: sticky;
-  top: 0;
+  top: 68px;
   z-index: 10;
-  padding: var(--space-5) var(--space-8);
+  min-height:64px;
+  display:flex;align-items:center;
+  padding: 0 var(--space-8);
   background: rgba(10, 9, 5, 0.9);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(107, 94, 72, 0.1);
@@ -545,7 +547,7 @@ onMounted(() => {
     padding: var(--space-12) var(--space-5) var(--space-10);
     gap: var(--space-10);
   }
-  .about-nav { padding: var(--space-4) var(--space-5); }
+  .about-nav { top:52px; min-height:56px; padding:0 var(--space-5); }
   .about-profile { grid-template-columns: 1fr; }
   .about-profile__avatar-wrap { max-width: 180px; aspect-ratio: 1 / 1; }
 }

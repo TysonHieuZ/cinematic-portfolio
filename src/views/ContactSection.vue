@@ -278,8 +278,10 @@ onMounted(() => {
 
 /* Nav */
 .contact-nav {
-  position: sticky; top: 0; z-index: 10;
-  padding: var(--space-5) var(--space-8);
+  position: sticky; top: 68px; z-index: 10;
+  min-height:64px;
+  display:flex;align-items:center;
+  padding: 0 var(--space-8);
   background: rgba(var(--nav-bg-rgb), 0.9);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(var(--border-rgb), 0.1);
@@ -353,9 +355,10 @@ onMounted(() => {
   flex: 1;
   display: flex; align-items: center; gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
-  background: var(--color-surface-raised);
-  border: 1px solid rgba(var(--border-rgb), 0.12);
-  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(13,23,34,.96), rgba(9,16,25,.82));
+  border: 1px solid rgba(85,217,255,.10);
+  border-radius: 2px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
   text-decoration: none;
   transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
   overflow: hidden;
@@ -442,7 +445,9 @@ onMounted(() => {
 /* Responsive */
 @media (max-width: 640px) {
   .contact-main { padding: var(--space-12) var(--space-4) var(--space-10); }
-  .contact-nav { padding: var(--space-4) var(--space-4); }
+  .contact-nav { top:52px; min-height:56px; padding:0 var(--space-4); }
+  .contact-item { gap:5px; }
+  .contact-item__copy { min-width:44px; padding:0 6px; }
   .contact-item__hint { display: none; }
 }
 

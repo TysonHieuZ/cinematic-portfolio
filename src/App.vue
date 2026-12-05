@@ -4,6 +4,7 @@ import { onMounted, ref } from 'vue'
 import { useAppStore } from '@/stores/appStore'
 import SideNav    from '@/components/ui/SideNav.vue'
 import MusicPlayer from '@/components/ui/MusicPlayer.vue'
+import RobotAssistant from '@/components/ui/RobotAssistant.vue'
 import gsap from 'gsap'
 
 const appStore = useAppStore()
@@ -94,6 +95,9 @@ onMounted(() => {
 
     <!-- Music player -->
     <MusicPlayer />
+
+    <!-- HZ AI assistant -->
+    <RobotAssistant />
 
   </div>
 </template>
