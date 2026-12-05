@@ -9,6 +9,7 @@ import { useAppStore }         from '@/stores/appStore'
 
 import HeroHeadline  from '@/components/hero/HeroHeadline.vue'
 import HeroScrollCue from '@/components/hero/HeroScrollCue.vue'
+import NeuralField from '@/components/fx/NeuralField.vue'
 import FooterClock   from '@/components/footer/FooterClock.vue'
 import BaseButton    from '@/components/ui/BaseButton.vue'
 
@@ -17,7 +18,7 @@ const { accentColor, isReducedMotion, isVi } = storeToRefs(appStore)
 const router = useRouter()
 
 const t = computed(() => isVi.value ? {
-  subCopy:  'Frontend Developer evolved into IT operations — vận hành hạ tầng, hỗ trợ người dùng, triển khai phần cứng và xử lý sự cố tại',
+  subCopy:  'Từ Frontend Developer đến IT Operations — vận hành hệ thống, hỗ trợ người dùng, triển khai phần cứng và xử lý sự cố tại',
   work:     'Xem dự án',
   about:    'Về tôi ↗',
   projects: 'Dự án',
@@ -82,6 +83,7 @@ onMounted(() => {
 
     <section class="hero-section" aria-label="Hero" role="region">
       <div ref="parallaxBgRef" class="hero-section__bg" aria-hidden="true" />
+      <NeuralField />
       <div class="hero-section__grain" aria-hidden="true" />
       <div class="hero-section__mesh" aria-hidden="true" />
 
@@ -148,6 +150,11 @@ onMounted(() => {
             <span class="hero-section__corner hero-section__corner--br" aria-hidden="true" />
             <img src="/avatar.jpg" alt="Nguyễn Hữu Hiếu" class="hero-section__avatar-img" loading="eager" />
             <div class="hero-section__avatar-overlay" aria-hidden="true" />
+            <div class="hero-section__portrait-hud" aria-hidden="true">
+              <span>HUMAN/SUBJECT</span>
+              <strong>HZ–001</strong>
+              <i>97.4%</i>
+            </div>
           </div>
           <p class="hero-section__avatar-label" aria-hidden="true">
             <span class="hero-section__avatar-dot" />
@@ -231,6 +238,8 @@ onMounted(() => {
   animation: meshShift 18s linear infinite;
 }
 @keyframes meshShift { to { background-position:72px 72px; } }
+
+.hero-section :deep(.neural-field) { z-index: 1; }
 
 .hero-section__hud {
   position:absolute;
@@ -411,6 +420,26 @@ onMounted(() => {
   background:var(--color-accent);
   box-shadow:0 0 12px var(--color-accent);
 }
+
+.hero-section__portrait-hud {
+  position:absolute;
+  left:16px;
+  bottom:16px;
+  z-index:5;
+  display:grid;
+  grid-template-columns:auto auto;
+  gap:3px 12px;
+  min-width:150px;
+  padding:9px 10px;
+  border-left:1px solid var(--color-accent);
+  background:rgba(5,8,13,.72);
+  backdrop-filter:blur(10px);
+  font-family:var(--font-mono);
+}
+.hero-section__portrait-hud span { grid-column:1 / -1; color:var(--color-text-muted); font-size:.48rem; letter-spacing:.16em; }
+.hero-section__portrait-hud strong { color:var(--color-text-primary); font-size:.62rem; letter-spacing:.12em; }
+.hero-section__portrait-hud i { color:#55ef86; font-size:.58rem; font-style:normal; text-align:right; }
+
 .hero-section__avatar-img {
   width: 100%; height: 100%;
   object-fit: cover;

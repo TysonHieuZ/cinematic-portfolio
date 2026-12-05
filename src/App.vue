@@ -1,6 +1,6 @@
 <script setup>
 import { RouterView, useRouter } from 'vue-router'
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useAppStore } from '@/stores/appStore'
 import SideNav    from '@/components/ui/SideNav.vue'
 import MusicPlayer from '@/components/ui/MusicPlayer.vue'
@@ -8,8 +8,11 @@ import gsap from 'gsap'
 
 const appStore = useAppStore()
 const router   = useRouter()
+const isBooting = ref(true)
 
 onMounted(() => {
+  window.setTimeout(() => { isBooting.value = false }, 1450)
+
   // Custom cursor: precise core + damped tracking ring
   const cursor = document.querySelector('.app-shell__cursor')
   const cursorRing = document.querySelector('.app-shell__cursor-ring')
@@ -29,6 +32,17 @@ onMounted(() => {
 
 <template>
   <div class="app-shell" :style="{ '--color-accent': appStore.accentColor }">
+
+    <Transition name="boot">
+      <div v-if="isBooting" class="system-boot" aria-label="Initializing system">
+        <div class="system-boot__mark">HZ<span>///</span></div>
+        <div class="system-boot__copy">
+          <span>HUMAN–SYSTEM INTERFACE</span>
+          <strong>INITIALIZING NODE 28.09.26</strong>
+        </div>
+        <div class="system-boot__track"><i /></div>
+      </div>
+    </Transition>
 
     <!-- Custom cursor -->
     <div class="app-shell__cursor" aria-hidden="true" />
@@ -85,11 +99,52 @@ onMounted(() => {
 </template>
 
 <style>
+/* ── System boot ── */
+.system-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-content: center;
+  gap: 18px;
+  width: 100%;
+  background:
+    linear-gradient(rgba(85,217,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(85,217,255,.025) 1px, transparent 1px),
+    #05080d;
+  background-size: 48px 48px;
+  color: #edfaff;
+}
+.system-boot::before,
+.system-boot::after {
+  content:'';
+  position:absolute;
+  inset:24px;
+  border:1px solid rgba(85,217,255,.14);
+  clip-path: polygon(0 0, 78px 0, 78px 1px, 1px 1px, 1px 78px, 0 78px);
+}
+.system-boot::after { transform:rotate(180deg); }
+.system-boot__mark {
+  font-family:var(--font-display);
+  font-size:2.2rem;
+  font-weight:700;
+  letter-spacing:-.08em;
+}
+.system-boot__mark span { color:var(--color-accent); margin-left:8px; }
+.system-boot__copy { display:flex; flex-direction:column; gap:5px; font-family:var(--font-mono); }
+.system-boot__copy span { color:var(--color-text-muted); font-size:.58rem; letter-spacing:.18em; }
+.system-boot__copy strong { color:var(--color-accent); font-size:.68rem; letter-spacing:.12em; }
+.system-boot__track { width:260px; height:2px; background:rgba(85,217,255,.10); overflow:hidden; }
+.system-boot__track i { display:block; width:100%; height:100%; background:var(--color-accent); box-shadow:0 0 16px var(--color-accent); transform-origin:left; animation:bootLoad 1.35s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes bootLoad { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+.boot-leave-active { transition:opacity .28s ease, transform .28s cubic-bezier(.22,.61,.36,1), filter .28s ease; }
+.boot-leave-to { opacity:0; transform:scaleY(.02); filter:brightness(2); }
+
 /* ── Page transition ── */
 .page-enter-active,
-.page-leave-active { transition: opacity 0.48s cubic-bezier(.22,.61,.36,1), transform 0.48s cubic-bezier(.22,.61,.36,1), filter 0.48s ease; }
-.page-enter-from   { opacity: 0; transform: translateY(24px) scale(0.992); filter: blur(8px); }
-.page-leave-to     { opacity: 0; transform: translateY(-18px) scale(1.008); filter: blur(4px); }
+.page-leave-active { transition: opacity 0.58s cubic-bezier(.22,.61,.36,1), transform 0.58s cubic-bezier(.22,.61,.36,1), filter 0.58s ease, clip-path .58s cubic-bezier(.22,.61,.36,1); }
+.page-enter-from   { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(10px); clip-path: inset(0 0 48% 0); }
+.page-leave-to     { opacity: 0; transform: translateY(-12px) scale(1.015); filter: blur(5px); clip-path: inset(48% 0 0 0); }
 
 /* ── Custom cursor ── */
 .app-shell__cursor {

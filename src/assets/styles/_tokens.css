@@ -21,10 +21,10 @@
   --border-rgb:  96, 119, 132;
 
   /* Typography */
-  --font-display: 'Sora', 'Segoe UI', sans-serif;
-  --font-body:    'Manrope', 'Segoe UI', sans-serif;
-  --font-mono:    'JetBrains Mono', 'Cascadia Code', monospace;
-  --font-ui:      'Manrope', 'Segoe UI', sans-serif;
+  --font-display: 'Oxanium', 'Segoe UI', sans-serif;
+  --font-body:    'Chakra Petch', 'Segoe UI', sans-serif;
+  --font-mono:    'Share Tech Mono', 'Cascadia Code', monospace;
+  --font-ui:      'Chakra Petch', 'Segoe UI', sans-serif;
 
   /* Spacing (4px base) */
   --space-1:  0.25rem;

@@ -57,10 +57,12 @@ defineProps({
   flex-direction: column;
   gap: 0;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(3.15rem, 7.2vw, 7.25rem);
-  line-height: 0.9;
-  letter-spacing: -0.065em;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 96% 86%, 96% 100%, 0 100%);
   color: var(--color-text-primary);
 }
 
@@ -72,7 +74,28 @@ defineProps({
 .hero-headline__title-row--accent {
   color: var(--color-accent);
   text-shadow: 0 0 44px var(--color-accent-glow);
+  position: relative;
 }
+.hero-headline__title-row--accent::before,
+.hero-headline__title-row--accent::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+}
+.hero-headline__title-row--accent::before {
+  border-left:2px solid #ff3bd4;
+  transform:translateX(-3px);
+  animation:glitchOne 5s steps(1) infinite;
+}
+.hero-headline__title-row--accent::after {
+  border-right:2px solid #55d9ff;
+  transform:translateX(3px);
+  animation:glitchTwo 5s steps(1) infinite;
+}
+@keyframes glitchOne { 0%,91%,100% {opacity:0} 92% {opacity:.55;clip-path:inset(10% 0 70% 0)} 94% {opacity:.35;clip-path:inset(60% 0 12% 0)} }
+@keyframes glitchTwo { 0%,88%,100% {opacity:0} 89% {opacity:.45;clip-path:inset(70% 0 8% 0)} 91% {opacity:.30;clip-path:inset(20% 0 48% 0)} }
 
 .hero-headline__index {
   display: inline-grid;
