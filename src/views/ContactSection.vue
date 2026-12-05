@@ -445,7 +445,7 @@ onMounted(() => {
 /* Responsive */
 @media (max-width: 640px) {
   .contact-main { padding: var(--space-12) var(--space-4) var(--space-10); }
-  .contact-nav { top:52px; min-height:56px; padding:0 var(--space-4); }
+  .contact-nav { top:100px; min-height:56px; padding:0 var(--space-4); }
   .contact-item { gap:5px; }
   .contact-item__copy { min-width:44px; padding:0 6px; }
   .contact-item__hint { display: none; }

@@ -1,5 +1,5 @@
 <script setup>
-import { RouterView, useRouter } from 'vue-router'
+import { RouterView, useRoute, useRouter } from 'vue-router'
 import { onMounted, ref } from 'vue'
 import { useAppStore } from '@/stores/appStore'
 import SideNav    from '@/components/ui/SideNav.vue'
@@ -9,7 +9,19 @@ import gsap from 'gsap'
 
 const appStore = useAppStore()
 const router   = useRouter()
+const route    = useRoute()
 const isBooting = ref(true)
+
+const mobileLinks = [
+  { path: '/', label: 'Home', short: '01' },
+  { path: '/projects', label: 'Work', short: '02' },
+  { path: '/about', label: 'About', short: '03' },
+  { path: '/contact', label: 'Contact', short: '04' },
+]
+
+function isMobileActive(path) {
+  return path === '/' ? route.path === '/' : route.path.startsWith(path)
+}
 
 onMounted(() => {
   window.setTimeout(() => { isBooting.value = false }, 1450)
@@ -54,7 +66,7 @@ onMounted(() => {
 
     <!-- Mobile top bar -->
     <div class="app-mobile-bar" aria-label="Mobile controls">
-      <span class="app-mobile-bar__logo">HiếuZ.</span>
+      <span class="app-mobile-bar__logo">Tyson HieuZ</span>
       <div class="app-mobile-bar__actions">
         <button
           class="app-mobile-bar__btn"
@@ -83,6 +95,20 @@ onMounted(() => {
         </button>
       </div>
     </div>
+
+    <nav class="app-mobile-nav" aria-label="Mobile navigation">
+      <button
+        v-for="link in mobileLinks"
+        :key="link.path"
+        type="button"
+        :class="{ 'app-mobile-nav__item--active': isMobileActive(link.path) }"
+        class="app-mobile-nav__item"
+        @click="router.push(link.path)"
+      >
+        <span>{{ link.short }}</span>
+        {{ link.label }}
+      </button>
+    </nav>
 
     <!-- Main content — offset for side nav -->
     <div class="app-content">
@@ -195,7 +221,7 @@ onMounted(() => {
   padding-left: 56px;
 }
 @media (max-width: 768px) {
-  .app-content { padding-left: 0; padding-top: 52px; }
+  .app-content { padding-left: 0; padding-top: 100px; }
 }
 
 @media (min-width: 769px) {
@@ -218,6 +244,38 @@ onMounted(() => {
 }
 @media (max-width: 768px) {
   .app-mobile-bar { display: flex; }
+}
+
+.app-mobile-nav {
+  display:none;
+}
+@media (max-width:768px) {
+  .app-mobile-nav {
+    position:fixed;
+    top:52px;left:0;right:0;
+    z-index:199;
+    height:48px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    background:rgba(var(--nav-bg-rgb),.94);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(var(--border-rgb),.12);
+  }
+  .app-mobile-nav__item {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    color:var(--color-text-muted);
+    font-family:var(--font-mono);
+    font-size:.58rem;
+    letter-spacing:.06em;
+    border-right:1px solid rgba(var(--border-rgb),.08);
+  }
+  .app-mobile-nav__item span { color:var(--color-accent); font-size:.48rem; }
+  .app-mobile-nav__item--active { color:var(--color-text-primary); background:rgba(85,217,255,.055); }
+  .app-mobile-nav__item--active::after { content:'';position:absolute;left:20%;right:20%;bottom:0;height:1px;background:var(--color-accent); }
 }
 
 .app-mobile-bar__logo {

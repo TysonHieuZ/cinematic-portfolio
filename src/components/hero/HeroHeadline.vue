@@ -10,17 +10,17 @@ defineProps({
   <header class="hero-headline" :aria-label="roleLabel">
     <p class="hero-headline__eyebrow">
       <span class="hero-headline__line" aria-hidden="true" />
-      {{ isVi ? 'IT – TSO · The Grand Hồ Tràm' : 'IT – TSO · The Grand Ho Tram' }}
+      {{ isVi ? 'Senior Fullstack Developer · IT Systems' : 'Senior Fullstack Developer · IT Systems' }}
     </p>
     <h1 class="hero-headline__title">
       <span class="hero-headline__title-row">
         <span class="hero-headline__index">01</span>
-        Nguyễn
+        TYSON
       </span>
-      <span class="hero-headline__title-row hero-headline__title-row--accent">Hữu Hiếu<span class="hero-headline__period">.</span></span>
+      <span class="hero-headline__title-row hero-headline__title-row--accent">HieuZ<span class="hero-headline__period">.</span></span>
       <span class="hero-headline__title-row hero-headline__title-row--sm">
         <span class="hero-headline__slash">/</span>
-        {{ isVi ? 'Technology Service Office' : 'Technology Service Office' }}
+        FULLSTACK / IT SYSTEMS
       </span>
     </h1>
   </header>

@@ -18,7 +18,7 @@ const { accentColor, isReducedMotion, isVi } = storeToRefs(appStore)
 const router = useRouter()
 
 const t = computed(() => isVi.value ? {
-  subCopy:  'Từ Frontend Developer đến IT Operations — vận hành hệ thống, hỗ trợ người dùng, triển khai phần cứng và xử lý sự cố tại',
+  subCopy:  'Xây dựng sản phẩm Fullstack và vận hành hệ thống IT — giao diện, API, dữ liệu, phần cứng và dịch vụ người dùng tại',
   work:     'Xem dự án',
   about:    'Về tôi ↗',
   projects: 'Dự án',
@@ -26,7 +26,7 @@ const t = computed(() => isVi.value ? {
   ambition: 'Tham vọng',
   available: 'Sẵn sàng cơ hội',
 } : {
-  subCopy:  'Frontend developer evolved into IT operations — infrastructure, end-user support, hardware deployment and incident troubleshooting at',
+  subCopy:  'Building fullstack products and resilient IT systems — from interfaces and APIs to infrastructure, operations and end-user support at',
   work:     'Selected Work',
   about:    'About Me ↗',
   projects: 'Project',
@@ -122,18 +122,18 @@ onMounted(() => {
 
           <div class="hero-section__stats">
             <div class="hero-section__stat">
+              <span class="hero-section__stat-value">FS</span>
+              <span class="hero-section__stat-label">FULLSTACK</span>
+            </div>
+            <div class="hero-section__stat-divider" aria-hidden="true" />
+            <div class="hero-section__stat">
               <span class="hero-section__stat-value">IT</span>
-              <span class="hero-section__stat-label">{{ t.projects }}</span>
+              <span class="hero-section__stat-label">SYSTEMS</span>
             </div>
             <div class="hero-section__stat-divider" aria-hidden="true" />
             <div class="hero-section__stat">
-              <span class="hero-section__stat-value">TSO</span>
-              <span class="hero-section__stat-label">{{ t.experience }}</span>
-            </div>
-            <div class="hero-section__stat-divider" aria-hidden="true" />
-            <div class="hero-section__stat">
-              <span class="hero-section__stat-value">∞</span>
-              <span class="hero-section__stat-label">{{ t.ambition }}</span>
+              <span class="hero-section__stat-value">01</span>
+              <span class="hero-section__stat-label">MISSION</span>
             </div>
           </div>
         </div>
@@ -151,7 +151,7 @@ onMounted(() => {
             <span class="hero-section__robot-eye hero-section__robot-eye--right" aria-hidden="true" />
             <span class="hero-section__corner hero-section__corner--tl" aria-hidden="true" />
             <span class="hero-section__corner hero-section__corner--br" aria-hidden="true" />
-            <img src="/avatar.jpg" alt="Nguyễn Hữu Hiếu" class="hero-section__avatar-img" loading="eager" />
+            <img src="/avatar.jpg" alt="Tyson HieuZ" class="hero-section__avatar-img" loading="eager" />
             <div class="hero-section__avatar-overlay" aria-hidden="true" />
             <div class="hero-section__portrait-hud" aria-hidden="true">
               <span>HUMAN/SUBJECT</span>

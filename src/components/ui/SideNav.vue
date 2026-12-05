@@ -29,7 +29,7 @@ function isActive(path) {
 <template>
   <nav class="side-nav" aria-label="Site navigation">
     <!-- Logo dot -->
-    <div class="side-nav__logo" aria-label="HieuZ unit">
+    <div class="side-nav__logo" aria-label="Tyson HieuZ unit">
       <span class="side-nav__logo-dot" />
       <span class="side-nav__logo-type">HZ<span>/01</span></span>
     </div>

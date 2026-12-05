@@ -283,7 +283,7 @@ onMounted(() => {
 }
 
 @media (max-width: 640px) {
-  .projects-nav { top:52px; min-height:56px; padding:0 var(--space-4); }
+  .projects-nav { top:100px; min-height:56px; padding:0 var(--space-4); }
   .projects-main { padding: var(--space-8) var(--space-4) var(--space-12); }
 }
 </style>

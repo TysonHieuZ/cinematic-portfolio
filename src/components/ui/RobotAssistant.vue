@@ -9,34 +9,34 @@ const messages = ref([])
 const thread = ref(null)
 
 const prompts = computed(() => store.isVi
-  ? ['Thông tin về Hiếu', 'Vai trò IT hiện tại', 'Kỹ năng chính', 'Làm sao liên hệ?']
-  : ['About Hieu', 'Current IT role', 'Core skills', 'How to contact?'])
+  ? ['Thông tin về Tyson HieuZ', 'Vai trò IT hiện tại', 'Kỹ năng Fullstack', 'Làm sao liên hệ?']
+  : ['About Tyson HieuZ', 'Current IT role', 'Fullstack skills', 'How to contact?'])
 
 function answer(question) {
   const text = question.toLowerCase()
   if (text.includes('liên hệ') || text.includes('contact') || text.includes('email')) {
     return store.isVi
       ? 'Bạn có thể liên hệ qua huuhieuz2310@gmail.com hoặc hieuhuu.nguyen@thegrandhotram.com. Zalo: 0865 871 703.'
-      : 'Reach Hieu at huuhieuz2310@gmail.com or hieuhuu.nguyen@thegrandhotram.com. Zalo: 0865 871 703.'
+      : 'Reach Tyson HieuZ at huuhieuz2310@gmail.com or hieuhuu.nguyen@thegrandhotram.com. Zalo: 0865 871 703.'
   }
   if (text.includes('it') || text.includes('grand') || text.includes('tsọ') || text.includes('tso') || text.includes('vai trò')) {
     return store.isVi
-      ? 'Hiếu đang làm IT – Technology Service Office tại The Grand Hồ Tràm, bắt đầu 28/09/2026. Công việc bao gồm hỗ trợ phần cứng, thiết bị, máy in, người dùng, troubleshooting và vendor coordination.'
-      : 'Hieu works in IT – Technology Service Office at The Grand Ho Tram, since 28/09/2026. Responsibilities include hardware and printer support, troubleshooting, end-user support and vendor coordination.'
+      ? 'Tyson HieuZ đang làm IT – Technology Service Office tại The Grand Hồ Tràm từ 28/09/2026, kết hợp tư duy Fullstack với vận hành phần cứng, máy in, user support, troubleshooting và vendor coordination.'
+      : 'Tyson HieuZ works in IT – Technology Service Office at The Grand Ho Tram since 28/09/2026, combining Fullstack thinking with hardware operations, printer support, troubleshooting and vendor coordination.'
   }
   if (text.includes('skill') || text.includes('kỹ năng') || text.includes('tech')) {
     return store.isVi
       ? 'Nền tảng chính: Vue 3, TypeScript, Composition API, React, JavaScript, HTML/CSS, Git và Android. Hiện đang mở rộng sang IT infrastructure, support operations và automation.'
-      : 'Core stack: Vue 3, TypeScript, Composition API, React, JavaScript, HTML/CSS, Git and Android. Hieu is expanding into IT infrastructure, support operations and automation.'
+      : 'Core stack: Vue 3, TypeScript, Composition API, React, JavaScript, HTML/CSS, C#, Git and Android. Tyson HieuZ is expanding across IT infrastructure, support operations and automation.'
   }
   if (text.includes('jobtest') || text.includes('intern') || text.includes('thực tập')) {
     return store.isVi
-      ? 'Hiếu hoàn thành thực tập Frontend Developer tại JobTest Co. từ tháng 5 đến tháng 8/2026, làm việc với Vue 3, TypeScript và Composition API.'
-      : 'Hieu completed a Frontend Developer internship at JobTest Co. from May to August 2026, working with Vue 3, TypeScript and Composition API.'
+      ? 'Tyson HieuZ hoàn thành thực tập Frontend Developer tại JobTest Co. từ tháng 5 đến tháng 8/2026, làm nền tảng cho kỹ năng Vue 3, TypeScript và Composition API.'
+      : 'Tyson HieuZ completed a Frontend Developer internship at JobTest Co. from May to August 2026, building a foundation in Vue 3, TypeScript and Composition API.'
   }
   return store.isVi
-    ? 'Tôi là HZ–AI Assistant. Tôi có thể giới thiệu kinh nghiệm IT/TSO, nền tảng Frontend, dự án học tập hoặc thông tin liên hệ của Hiếu.'
-    : 'I am HZ–AI Assistant. I can introduce Hieu’s IT/TSO experience, Frontend background, projects or contact details.'
+    ? 'Tôi là HZ–AI Assistant. Tôi có thể giới thiệu Tyson HieuZ về Fullstack, IT systems, kinh nghiệm thực tập, dự án hoặc thông tin liên hệ.'
+    : 'I am HZ–AI Assistant. I can introduce Tyson HieuZ across Fullstack development, IT systems, internships, projects and contact information.'
 }
 
 async function send(text = input.value) {

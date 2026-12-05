@@ -43,7 +43,7 @@ onMounted(() => {
         <div class="about-profile__avatar-wrap">
           <img
             src="/avatar.jpg"
-            alt="Nguyễn Hữu Hiếu"
+            alt="Tyson HieuZ"
             class="about-profile__avatar"
           />
           <div class="about-profile__avatar-overlay" aria-hidden="true" />
@@ -52,8 +52,8 @@ onMounted(() => {
         </div>
 
         <div class="about-profile__info">
-          <h2 class="about-profile__name">Nguyễn Hữu Hiếu</h2>
-          <p class="about-profile__role">IT – TSO · The Grand Hồ Tràm</p>
+          <h2 class="about-profile__name">Tyson HieuZ</h2>
+          <p class="about-profile__role">Senior Fullstack Developer · IT Systems / TSO</p>
           <p class="about-profile__tagline">
             "Code is just the beginning — the experience is what stays."
           </p>
@@ -547,7 +547,7 @@ onMounted(() => {
     padding: var(--space-12) var(--space-5) var(--space-10);
     gap: var(--space-10);
   }
-  .about-nav { top:52px; min-height:56px; padding:0 var(--space-5); }
+  .about-nav { top:100px; min-height:56px; padding:0 var(--space-5); }
   .about-profile { grid-template-columns: 1fr; }
   .about-profile__avatar-wrap { max-width: 180px; aspect-ratio: 1 / 1; }
 }
