@@ -21,10 +21,10 @@
   --border-rgb:  96, 119, 132;
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body:    'Outfit', sans-serif;
-  --font-mono:    'DM Mono', monospace;
-  --font-ui:      'Outfit', sans-serif;
+  --font-display: 'Sora', 'Segoe UI', sans-serif;
+  --font-body:    'Manrope', 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', 'Cascadia Code', monospace;
+  --font-ui:      'Manrope', 'Segoe UI', sans-serif;
 
   /* Spacing (4px base) */
   --space-1:  0.25rem;
@@ -79,5 +79,5 @@
   --shadow-sm:   0 2px 8px rgba(0,0,0,0.08);
   --shadow-md:   0 8px 32px rgba(0,0,0,0.12);
   --shadow-lg:   0 24px 64px rgba(0,0,0,0.15);
-  --shadow-glow: 0 0 40px rgba(160, 120, 64, 0.15);
+  --shadow-glow: 0 0 40px rgba(8, 127, 161, 0.14);
 }

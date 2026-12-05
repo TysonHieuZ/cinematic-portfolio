@@ -17,7 +17,7 @@ const { accentColor, isReducedMotion, isVi } = storeToRefs(appStore)
 const router = useRouter()
 
 const t = computed(() => isVi.value ? {
-  subCopy:  'Nhân viên công nghệ với nền tảng Frontend và kinh nghiệm vận hành hạ tầng, hỗ trợ người dùng, phần cứng và dịch vụ IT tại',
+  subCopy:  'Frontend Developer evolved into IT operations — vận hành hạ tầng, hỗ trợ người dùng, triển khai phần cứng và xử lý sự cố tại',
   work:     'Xem dự án',
   about:    'Về tôi ↗',
   projects: 'Dự án',
@@ -25,7 +25,7 @@ const t = computed(() => isVi.value ? {
   ambition: 'Tham vọng',
   available: 'Sẵn sàng cơ hội',
 } : {
-  subCopy:  'Technology professional with a Frontend foundation and hands-on experience in infrastructure, hardware, end-user support and IT operations at',
+  subCopy:  'Frontend developer evolved into IT operations — infrastructure, end-user support, hardware deployment and incident troubleshooting at',
   work:     'Selected Work',
   about:    'About Me ↗',
   projects: 'Project',
@@ -52,6 +52,19 @@ function handleNavigateToAbout() {
   triggerPageLeaveTransition(() => router.push('/about'))
 }
 
+function handleAvatarMove(event) {
+  if (isReducedMotion.value) return
+  const frame = event.currentTarget
+  const rect = frame.getBoundingClientRect()
+  const x = (event.clientX - rect.left) / rect.width - 0.5
+  const y = (event.clientY - rect.top) / rect.height - 0.5
+  frame.style.transform = `perspective(900px) rotateX(${y * -5}deg) rotateY(${x * 7}deg) scale3d(1.015,1.015,1.015)`
+}
+
+function handleAvatarLeave(event) {
+  event.currentTarget.style.transform = ''
+}
+
 onMounted(() => {
   if (isReducedMotion.value) return
   animateHeroEntrance({
@@ -70,6 +83,13 @@ onMounted(() => {
     <section class="hero-section" aria-label="Hero" role="region">
       <div ref="parallaxBgRef" class="hero-section__bg" aria-hidden="true" />
       <div class="hero-section__grain" aria-hidden="true" />
+      <div class="hero-section__mesh" aria-hidden="true" />
+
+      <div class="hero-section__hud" aria-label="System status">
+        <div class="hero-section__hud-item"><span>NODE</span><strong>HHT–IT</strong></div>
+        <div class="hero-section__hud-divider" />
+        <div class="hero-section__hud-item"><span>STATUS</span><strong><i />ACTIVE</strong></div>
+      </div>
 
       <!-- Vertical index line -->
       <div class="hero-section__index-line" aria-hidden="true">
@@ -118,7 +138,12 @@ onMounted(() => {
 
         <!-- Right: avatar -->
         <div ref="avatarRef" class="hero-section__avatar-wrap">
-          <div class="hero-section__avatar-frame">
+          <div
+            class="hero-section__avatar-frame"
+            @mousemove="handleAvatarMove"
+            @mouseleave="handleAvatarLeave"
+          >
+            <span class="hero-section__avatar-orbit" aria-hidden="true" />
             <span class="hero-section__corner hero-section__corner--tl" aria-hidden="true" />
             <span class="hero-section__corner hero-section__corner--br" aria-hidden="true" />
             <img src="/avatar.jpg" alt="Nguyễn Hữu Hiếu" class="hero-section__avatar-img" loading="eager" />
@@ -192,6 +217,41 @@ onMounted(() => {
   pointer-events: none;
   z-index: 1;
 }
+
+.hero-section__mesh {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(85,217,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(85,217,255,.035) 1px, transparent 1px);
+  background-size:72px 72px;
+  mask-image: linear-gradient(to right, transparent 2%, #000 38%, #000 78%, transparent 100%);
+  animation: meshShift 18s linear infinite;
+}
+@keyframes meshShift { to { background-position:72px 72px; } }
+
+.hero-section__hud {
+  position:absolute;
+  top: var(--space-8);
+  right: clamp(var(--space-6), 4vw, var(--space-16));
+  z-index:6;
+  display:flex;
+  align-items:center;
+  gap:var(--space-4);
+  padding:10px 14px;
+  border:1px solid rgba(85,217,255,.12);
+  background:rgba(5,8,13,.46);
+  backdrop-filter:blur(14px);
+}
+.hero-section__hud-item { display:flex; flex-direction:column; gap:2px; }
+.hero-section__hud-item span,
+.hero-section__hud-item strong { font-family:var(--font-mono); }
+.hero-section__hud-item span { font-size:.52rem; letter-spacing:.16em; color:var(--color-text-muted); }
+.hero-section__hud-item strong { font-size:.62rem; letter-spacing:.10em; color:var(--color-text-secondary); }
+.hero-section__hud-item strong i { display:inline-block; width:5px; height:5px; margin-right:7px; border-radius:50%; background:#55ef86; box-shadow:0 0 10px #55ef86; }
+.hero-section__hud-divider { width:1px; height:26px; background:rgba(85,217,255,.14); }
 
 .hero-section__index-line {
   position: absolute;
@@ -270,9 +330,9 @@ onMounted(() => {
 }
 .hero-section__stat { display: flex; flex-direction: column; gap: 2px; }
 .hero-section__stat-value {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 300;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
   color: var(--color-text-primary);
   line-height: 1;
 }
@@ -305,6 +365,51 @@ onMounted(() => {
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--color-surface-raised);
+  transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.22,.61,.36,1);
+  box-shadow: 0 32px 90px rgba(0,0,0,.38), 0 0 48px rgba(85,217,255,.06);
+}
+.hero-section__avatar-frame::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  background: linear-gradient(110deg, transparent 0 38%, rgba(85,217,255,.12) 47%, transparent 52%);
+  transform:translateX(-120%);
+  animation: avatarScan 6s ease-in-out infinite;
+}
+.hero-section__avatar-frame::after {
+  content:'';
+  position:absolute;
+  inset:10px;
+  z-index:2;
+  border:1px solid rgba(255,255,255,.05);
+  pointer-events:none;
+}
+@keyframes avatarScan { 0%,55%{transform:translateX(-120%)} 78%,100%{transform:translateX(120%)} }
+.hero-section__avatar-orbit {
+  position:absolute;
+  z-index:4;
+  right:-42px;
+  top:18%;
+  width:84px;
+  height:84px;
+  border:1px solid rgba(85,217,255,.28);
+  border-radius:50%;
+  box-shadow: inset 0 0 20px rgba(85,217,255,.05);
+  pointer-events:none;
+}
+.hero-section__avatar-orbit::after {
+  content:'';
+  position:absolute;
+  left:-3px;
+  top:50%;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--color-accent);
+  box-shadow:0 0 12px var(--color-accent);
 }
 .hero-section__avatar-img {
   width: 100%; height: 100%;
@@ -373,7 +478,10 @@ onMounted(() => {
   .hero-section__avatar-wrap { order: -1; }
   .hero-section__avatar-frame { max-width: 240px; aspect-ratio: 1 / 1; }
   .hero-section__index-line { display: none; }
+  .hero-section__hud { top: 68px; right: var(--space-6); }
+  .hero-section__mesh { background-size:48px 48px; }
   .hero-section__cta-group { flex-direction: column; align-items: flex-start; }
+  .hero-section__avatar-orbit { display:none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,11 +10,13 @@ const appStore = useAppStore()
 const router   = useRouter()
 
 onMounted(() => {
-  // Custom cursor
+  // Custom cursor: precise core + damped tracking ring
   const cursor = document.querySelector('.app-shell__cursor')
-  if (cursor) {
+  const cursorRing = document.querySelector('.app-shell__cursor-ring')
+  if (cursor && cursorRing) {
     document.addEventListener('mousemove', (e) => {
-      gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.15, ease: 'power2.out' })
+      gsap.set(cursor, { x: e.clientX, y: e.clientY })
+      gsap.to(cursorRing, { x: e.clientX, y: e.clientY, duration: 0.42, ease: 'power3.out' })
     })
   }
 
@@ -28,8 +30,9 @@ onMounted(() => {
 <template>
   <div class="app-shell" :style="{ '--color-accent': appStore.accentColor }">
 
-    <!-- Custom cursor dot -->
+    <!-- Custom cursor -->
     <div class="app-shell__cursor" aria-hidden="true" />
+    <div class="app-shell__cursor-ring" aria-hidden="true" />
 
     <!-- Side navigation (desktop) -->
     <SideNav />
@@ -83,10 +86,10 @@ onMounted(() => {
 
 <style>
 /* ── Page transition ── */
-.page-enter-active { transition: opacity 0.35s ease, transform 0.35s ease; }
-.page-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
-.page-enter-from   { opacity: 0; transform: translateY(16px); }
-.page-leave-to     { opacity: 0; transform: translateY(-8px) scale(0.98); }
+.page-enter-active,
+.page-leave-active { transition: opacity 0.48s cubic-bezier(.22,.61,.36,1), transform 0.48s cubic-bezier(.22,.61,.36,1), filter 0.48s ease; }
+.page-enter-from   { opacity: 0; transform: translateY(24px) scale(0.992); filter: blur(8px); }
+.page-leave-to     { opacity: 0; transform: translateY(-18px) scale(1.008); filter: blur(4px); }
 
 /* ── Custom cursor ── */
 .app-shell__cursor {
@@ -101,10 +104,32 @@ onMounted(() => {
   mix-blend-mode: difference;
   will-change: transform;
 }
-@media (hover: none) { .app-shell__cursor { display: none; } }
+ .app-shell__cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 34px; height: 34px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  opacity: 0.38;
+  will-change: transform;
+}
+@media (hover: none) { .app-shell__cursor, .app-shell__cursor-ring { display: none; } }
 
 /* ── Shell ── */
-.app-shell { position: relative; min-height: 100vh; }
+.app-shell { position: relative; min-height: 100vh; isolation:isolate; }
+.app-shell::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(85,217,255,.055), transparent 24rem),
+    radial-gradient(circle at 12% 92%, rgba(126,91,255,.035), transparent 28rem);
+}
 
 /* ── Content offset for side nav ── */
 .app-content {

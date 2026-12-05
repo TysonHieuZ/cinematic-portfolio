@@ -47,8 +47,9 @@ function handleButtonClick(event) {
   border: 1px solid transparent;
   font-family: var(--font-ui);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
+  border-radius: 2px;
   font-size: 0.75rem;
   cursor: pointer;
   transition: all var(--transition-base);

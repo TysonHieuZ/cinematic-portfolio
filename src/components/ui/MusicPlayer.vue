@@ -2,9 +2,9 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 const PLAYLIST = [
-  { id: 'MoN9ql6Yymw', title: 'Daylight',       artist: 'David Kushner' },
-  { id: 'JmJtXPho7sw', title: "Nothing's New",   artist: 'Catie Turner'  },
-  { id: 'ixRLjjTRczE', title: 'Another Love',    artist: 'Tom Odell'     },
+  { id: 'jfKfPfyJRdk', title: 'Lofi Focus',      artist: 'Lofi Girl' },
+  { id: '5qap5aO4i9A', title: 'Deep Focus',     artist: 'Lofi Radio' },
+  { id: '4xDzrJKXOOY', title: 'Synthwave',      artist: 'Chill Mix' },
 ]
 
 const isExpanded   = ref(false)

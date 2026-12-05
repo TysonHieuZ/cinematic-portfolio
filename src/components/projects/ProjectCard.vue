@@ -84,8 +84,9 @@ function handleClick() {
   grid-template-columns: auto 1fr;
   gap: var(--space-5);
   padding: var(--space-6);
-  background: var(--color-surface-raised);
-  border: 1px solid rgba(107, 94, 72, 0.12);
+  background: linear-gradient(135deg, rgba(13,23,34,.94), rgba(9,16,25,.78));
+  border: 1px solid rgba(85,217,255,.10);
+  backdrop-filter: blur(16px);
   border-radius: var(--radius-sm);
   cursor: default;
   transition: border-color var(--transition-slow), box-shadow var(--transition-slow), transform var(--transition-slow);
@@ -155,8 +156,9 @@ function handleClick() {
 
 .project-card__title {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-  font-weight: 300;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
   line-height: 1.1;
   color: var(--color-text-primary);
   transition: color var(--transition-base);
